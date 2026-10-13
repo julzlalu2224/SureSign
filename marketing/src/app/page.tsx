@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { MarketingNav } from '@/components/nav/MarketingNav';
 import { Footer } from '@/components/shared/Footer';
 import { Hero } from '@/components/hero/Hero';
+import { HeroShowcaseBand } from '@/components/sections/HeroShowcaseBand';
+import { PaymentCycle } from '@/components/sections/PaymentCycle';
+import { WorkspaceShowcase } from '@/components/sections/WorkspaceShowcase';
 import { MarketStatus } from '@/components/sections/MarketStatus';
 import { CommercialOutcomes } from '@/components/sections/CommercialOutcomes';
 import { ContractAnalysis } from '@/components/sections/ContractAnalysis';
@@ -68,10 +71,13 @@ export default async function HomePage() {
       <MarketingNav />
       <main id="main-content">
         <Hero />
+        <HeroShowcaseBand />
         <MarketStatus />
         <CommercialOutcomes />
         <ProductWalkthrough />
         <ContractAnalysis />
+        <PaymentCycle />
+        <WorkspaceShowcase />
         <OperationalValue />
         <ProjectRecords />
         <ConnectedPlatform />

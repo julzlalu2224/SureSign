@@ -332,7 +332,7 @@ export function MarketingNavClient({ pricingPlans }: { pricingPlans: PricingNavP
             ))}
             <a
               href="https://app.suresigncontracts.app"
-              className="text-sm text-text-secondary transition-colors duration-200 hover:text-text-primary"
+              className="rounded-full border border-border px-5 py-2.5 text-center text-sm font-medium text-text-primary transition-colors duration-200 hover:border-border-light hover:bg-bg-surface"
               onClick={() => setOpen(false)}
             >
               Log In

@@ -1,6 +1,8 @@
 import { Container } from '@/components/shared/Container';
 import { MockupFrame } from '@/components/shared/MockupFrame';
 import { ProgrammeTimeline } from '@/components/shared/placeholders';
+import { MarketingShowcase } from '@/components/showcase/MarketingShowcase';
+import { CLIPS } from '@/components/showcase/clips';
 
 export function ProgrammeAndRisk() {
   return (
@@ -30,6 +32,9 @@ export function ProgrammeAndRisk() {
               came from. A claim traces straight back to the programme impact that
               caused it.
             </p>
+            <figure className="mt-6 max-w-sm overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
+              <MarketingShowcase {...CLIPS.riskLoop} label="Short loop of the SureSign risk register, filtered by severity." />
+            </figure>
           </div>
         </div>
       </Container>

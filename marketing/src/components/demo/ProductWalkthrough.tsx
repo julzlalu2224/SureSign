@@ -108,12 +108,12 @@ export function ProductWalkthrough() {
           />
         </div>
 
-        <div className="mt-8 grid gap-10 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
+        <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
           <div
             role="tablist"
             aria-label="Product walkthrough steps"
             onKeyDown={handleTabKeyDown}
-            className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2 md:flex-col md:gap-1 md:overflow-visible md:pb-0"
+            className="flex min-w-0 snap-x snap-mandatory gap-2 overflow-x-auto pb-2 md:flex-col md:gap-1 md:overflow-visible md:pb-0"
           >
             {STEPS.map((step, i) => (
               <button

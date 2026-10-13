@@ -1,4 +1,6 @@
 import { Container } from '@/components/shared/Container';
+import { MarketingShowcase } from '@/components/showcase/MarketingShowcase';
+import { CLIPS } from '@/components/showcase/clips';
 
 const FEATURED = ['Contracts', 'Commercial'];
 const FOLDERS = [
@@ -10,6 +12,7 @@ export function ProjectWorkspace() {
   return (
     <section className="tone-surface border-b border-border py-20 md:py-28">
       <Container>
+        <div className="grid items-end gap-10 md:grid-cols-[1fr_0.8fr] md:gap-16">
         <div className="max-w-[52ch]">
           <h2 className="text-2xl font-medium tracking-tight text-text-primary md:text-3xl">
             Once a contract is confirmed, the project workspace builds itself.
@@ -19,6 +22,10 @@ export function ProjectWorkspace() {
             mirrored to a local Windows folder if your team needs it. No one has to
             remember the structure because it&apos;s already there.
           </p>
+        </div>
+        <figure className="overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
+          <MarketingShowcase {...CLIPS.documentsLoop} label="Short loop of the project document library folders." />
+        </figure>
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-2.5 sm:grid-cols-4">

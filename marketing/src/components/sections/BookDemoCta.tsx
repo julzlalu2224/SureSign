@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Container } from '@/components/shared/Container';
-import { PaymentAppTable } from '@/components/shared/placeholders';
+import { MarketingShowcase } from '@/components/showcase/MarketingShowcase';
+import { CLIPS } from '@/components/showcase/clips';
 import { RevealGroup } from '@/components/shared/RevealGroup';
 
 export function BookDemoCta() {
@@ -26,13 +27,12 @@ export function BookDemoCta() {
             </div>
           </div>
 
-          <div
-            data-reveal-item
-            aria-hidden
-            className="pointer-events-none mx-auto mt-20 max-w-3xl [mask-image:linear-gradient(to_bottom,black,transparent)] md:mt-24"
-          >
-            <div className="translate-y-8 overflow-hidden rounded-2xl border border-border opacity-75 shadow-[var(--shadow-pop)] [transform:rotateX(3deg)]">
-              <PaymentAppTable />
+          <div data-reveal-item className="mx-auto mt-20 max-w-3xl md:mt-24">
+            <div className="overflow-hidden rounded-t-2xl border border-b-0 border-border shadow-[var(--shadow-pop)]">
+              <MarketingShowcase
+                {...CLIPS.appointments}
+                label="Recording of the SureSign demo booking flow: choose a time, enter your details, review the booking."
+              />
             </div>
           </div>
         </RevealGroup>
