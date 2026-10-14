@@ -1,11 +1,12 @@
 import { Container } from '@/components/shared/Container';
+import { ShowcaseFigure } from '@/components/showcase/ShowcaseFigure';
 import { MarketingShowcase } from '@/components/showcase/MarketingShowcase';
 import { CLIPS } from '@/components/showcase/clips';
 
 const FEATURED = ['Contracts', 'Commercial'];
 const FOLDERS = [
-  'Subcontracts', 'Payment Applications', 'Variations',
-  'Notices', 'RFIs', 'Drawings', 'Meetings', 'QA Reports', 'Site Reports', 'General',
+  'Subcontracts', 'Payment Applications', 'Variations', 'Notices', 'RFIs', 'Adjudication',
+  'Meetings', 'QA Reports', 'Snagging', 'Closeout', 'Site Reports', 'General Documents',
 ];
 
 export function ProjectWorkspace() {
@@ -15,7 +16,7 @@ export function ProjectWorkspace() {
         <div className="grid items-end gap-10 md:grid-cols-[1fr_0.8fr] md:gap-16">
         <div className="max-w-[52ch]">
           <h2 className="text-2xl font-medium tracking-tight text-text-primary md:text-3xl">
-            Once a contract is confirmed, the project workspace builds itself.
+            Every project starts with the same workspace, already organised.
           </h2>
           <p className="mt-4 max-w-[46ch] text-text-secondary">
             Every project gets the same standard set of module folders on creation,
@@ -23,9 +24,9 @@ export function ProjectWorkspace() {
             remember the structure because it&apos;s already there.
           </p>
         </div>
-        <figure className="overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
-          <MarketingShowcase {...CLIPS.documentsLoop} label="Short loop of the project document library folders." />
-        </figure>
+        <ShowcaseFigure label="Document library" note="Standard folders">
+          <MarketingShowcase {...CLIPS.documentsLoop} progress mediaClassName="scale-[1.12]" label="Short loop of the project document library folders." />
+        </ShowcaseFigure>
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-2.5 sm:grid-cols-4">

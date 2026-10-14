@@ -14,7 +14,7 @@ export function DeliveryDocs() {
       <Container>
         <div className="max-w-[52ch]">
           <h2 className="text-2xl font-medium tracking-tight text-text-primary md:text-3xl">
-            The paperwork a live site generates, filed automatically.
+            The paperwork a live site generates, kept with the project.
           </h2>
         </div>
 
@@ -22,9 +22,9 @@ export function DeliveryDocs() {
           <div className="rounded-2xl border border-border bg-bg-base p-8 shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-pop)] md:p-10">
             <div className="text-xl font-medium tracking-tight text-text-primary">Documents</div>
             <p className="mt-3 max-w-[38ch] text-text-secondary">
-              Every file, including meetings, site reports, QA, and general documents, lands in the same
-              standard folder structure and document register as everything else,
-              atomically numbered so nothing gets overwritten or duplicated.
+              Meetings, site reports, QA reports and general documents sit in the same
+              standard folder structure as the rest of the project record, so nothing
+              lives in a separate inbox or spreadsheet.
             </p>
             <MockupFrame className="mt-6">
               <DocumentsExplorer />

@@ -1,6 +1,8 @@
 import { Container } from '@/components/shared/Container';
 import { MockupFrame } from '@/components/shared/MockupFrame';
 import { ProgrammeTimeline } from '@/components/shared/placeholders';
+import { ShowcaseFigure } from '@/components/showcase/ShowcaseFigure';
+import { ShowcaseStage } from '@/components/showcase/ShowcaseStage';
 import { MarketingShowcase } from '@/components/showcase/MarketingShowcase';
 import { CLIPS } from '@/components/showcase/clips';
 
@@ -8,7 +10,7 @@ export function ProgrammeAndRisk() {
   return (
     <section className="bg-draft border-b border-border py-20 md:py-28">
       <Container>
-        <div className="grid gap-10 md:grid-cols-2 md:divide-x md:divide-border md:gap-0">
+        <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:divide-x md:divide-border md:gap-0">
           <div className="md:pr-14">
             <div className="text-sm font-medium uppercase tracking-wide text-text-muted">Programme</div>
             <h3 className="mt-3 text-xl font-medium tracking-tight text-text-primary md:text-2xl">
@@ -32,9 +34,11 @@ export function ProgrammeAndRisk() {
               came from. A claim traces straight back to the programme impact that
               caused it.
             </p>
-            <figure className="mt-6 max-w-sm overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
-              <MarketingShowcase {...CLIPS.riskLoop} label="Short loop of the SureSign risk register, filtered by severity." />
-            </figure>
+            <ShowcaseStage className="mt-9">
+              <ShowcaseFigure label="Risk register" note="Filtered by severity">
+                <MarketingShowcase {...CLIPS.riskLoop} progress mediaClassName="scale-[1.08]" label="Short loop of the SureSign risk register, filtered by severity." />
+              </ShowcaseFigure>
+            </ShowcaseStage>
           </div>
         </div>
       </Container>

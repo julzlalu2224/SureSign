@@ -200,6 +200,29 @@ html, body {
   background-color: var(--bg-surface);
 }
 
+/* Fixed-colour product stage. This surface deliberately stays dark in both
+   themes; keeping it as a semantic class also prevents dev-mode utility
+   generation from briefly dropping the background during Fast Refresh. */
+.contract-review-panel {
+  position: relative;
+  isolation: isolate;
+  background-color: #0b0d0c;
+  color: #ffffff;
+  box-shadow: 0 30px 80px rgba(18, 28, 22, 0.18);
+}
+
+.contract-review-accent {
+  color: #a9e8bd;
+}
+
+.contract-review-dot {
+  background-color: #82d9a1;
+}
+
+.contract-review-approval {
+  border-color: #82d9a1;
+}
+
 :focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 3px;

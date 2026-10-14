@@ -8,7 +8,7 @@ export function CommercialWorkflow() {
         <div className="mx-auto max-w-[52ch] text-center">
           <div className="text-sm font-medium uppercase tracking-wide text-text-muted">Commercial Workflow</div>
           <h2 className="mt-3 text-3xl font-medium tracking-tight text-text-primary md:text-4xl">
-            The statutory chain, calculated the moment a contract is confirmed.
+            The statutory chain, calculated from the confirmed contract rules.
           </h2>
           <p className="mt-5 text-text-secondary">
             Every payment application carries its due date, payment notice deadline,

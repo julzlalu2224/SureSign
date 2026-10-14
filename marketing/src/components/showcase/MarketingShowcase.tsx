@@ -37,6 +37,8 @@ type Props = {
   priority?: boolean;
   /** Adds a visible pause / play control (for large, prominent clips). */
   pausable?: boolean;
+  /** A hairline along the bottom edge that tracks the loop's playback position. */
+  progress?: boolean;
   rootMargin?: string;
   className?: string;
   /** Classes for the media layer only (e.g. an edge-fade mask) so overlays such as the pause button stay crisp. */
@@ -46,10 +48,11 @@ type Props = {
 
 const MOBILE_QUERY = '(max-width: 767px)';
 
-export function MarketingShowcase({ desktop, mobile, label, priority = false, pausable = false, rootMargin = '300px 0px', className = '', mediaClassName = '', style }: Props) {
+export function MarketingShowcase({ desktop, mobile, label, priority = false, pausable = false, progress = false, rootMargin = '300px 0px', className = '', mediaClassName = '', style }: Props) {
   const reduced = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [clip, setClip] = useState<ShowcaseClip | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -121,6 +124,19 @@ export function MarketingShowcase({ desktop, mobile, label, priority = false, pa
     };
   }, [inView, clip, reduced, failed, userPaused]);
 
+  // Writes straight to the DOM (no React state) so tracking playback never re-renders the component.
+  useEffect(() => {
+    if (!progress || reduced || failed || !playing) return;
+    let raf = 0;
+    const tick = () => {
+      const v = video.current;
+      if (v && bar.current && v.duration) bar.current.style.transform = `scaleX(${v.currentTime / v.duration})`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [progress, reduced, failed, playing]);
+
   const m = mobile ?? desktop;
   const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': true as const };
 
@@ -165,6 +181,11 @@ export function MarketingShowcase({ desktop, mobile, label, priority = false, pa
         </video>
       )}
       </div>
+      {progress && !reduced && !failed ? (
+        <div aria-hidden className="absolute inset-x-0 bottom-0 z-10 h-[3px] bg-black/10">
+          <div ref={bar} className="h-full origin-left bg-accent" style={{ transform: 'scaleX(0)' }} />
+        </div>
+      ) : null}
       {pausable && !reduced && !failed && clip ? (
         <button
           type="button"

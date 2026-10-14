@@ -291,7 +291,7 @@ export function PublicBookingForm({ slug }: { slug: string }) {
     <div className="space-y-8">
       <div data-reveal className="flex items-center gap-2 text-xs font-medium text-text-muted">
         <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-        Trusted by construction professionals.
+        Built for UK construction contract administration.
       </div>
 
       <div data-reveal>
