@@ -32,6 +32,21 @@ class FridayPackPeriodResolverTest extends TestCase
         $this->assertSame(self::MONDAY_OF_SAME_WEEK, $period['period_start']);
     }
 
+    public function test_period_start_boundaries_and_examples(): void
+    {
+        $org = Organization::create(['name' => 'Org P2', 'slug' => 'org-p2', 'timezone' => 'Europe/London']);
+
+        foreach ([
+            '2026-10-02' => '2026-09-28', // month boundary
+            '2026-10-09' => '2026-10-05',
+            '2026-10-16' => '2026-10-12',
+            '2027-01-01' => '2026-12-28',
+            '2026-01-02' => '2025-12-29', // year boundary
+        ] as $friday => $monday) {
+            $this->assertSame($monday, FridayPackPeriodResolver::resolve($friday, $org)['period_start'], $friday);
+        }
+    }
+
     public function test_period_end_and_week_ending_are_both_the_supplied_friday(): void
     {
         $org = Organization::create(['name' => 'Org P2', 'slug' => 'org-p2', 'timezone' => 'Europe/London']);

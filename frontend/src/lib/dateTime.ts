@@ -155,6 +155,21 @@ export function toDateOnlyString(date: Date): string {
 }
 
 /**
+ * Friday Pack reporting-period start (the Monday of the week ending on the
+ * given Friday, "YYYY-MM-DD"). Mirrors the backend's
+ * FridayPackPeriodResolver (Monday to Friday, period_start = week_ending
+ * minus 4 calendar days). The backend remains the authority and computes the
+ * stored period; this exists only so the Generate modal can preview it
+ * before any request is made. Calendar-day arithmetic only (local y/m/d
+ * fields, no UTC conversion), so it cannot shift by timezone.
+ */
+export function fridayPackPeriodStart(weekEndingYmd: string): string {
+  const d = parseDateOnly(weekEndingYmd);
+  d.setDate(d.getDate() - 4);
+  return toDateOnlyString(d);
+}
+
+/**
  * Convert a timezone-less wall-clock string (e.g. from an
  * `<input type="datetime-local">`, "2026-07-16T23:47") into a UTC ISO
  * string for the API. `new Date(...)` parses a timezone-less string as

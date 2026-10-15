@@ -6,7 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { formatDate } from '@/lib/utils';
-import { parseDateOnly, formatDateOnly, toDateOnlyString, effectiveTodayYmd } from '@/lib/dateTime';
+import { parseDateOnly, formatDateOnly, toDateOnlyString, effectiveTodayYmd, fridayPackPeriodStart } from '@/lib/dateTime';
 import { FileBarChart, Plus, Settings2, RefreshCw } from 'lucide-react';
 import toast from '@/lib/toast';
 import Button from '@/components/ui/Button';
@@ -75,9 +75,7 @@ function GenerateFridayPackModal({ projectId, onClose }: { projectId: string; on
 
   const selectedDate = parseDateOnly(weekEnding);
   const isFriday = selectedDate.getDay() === 5;
-  const periodStartDate = new Date(selectedDate);
-  periodStartDate.setDate(selectedDate.getDate() - 6);
-  const periodStartYmd = toDateOnlyString(periodStartDate);
+  const periodStartYmd = fridayPackPeriodStart(weekEnding);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}>
