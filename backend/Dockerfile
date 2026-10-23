@@ -1,4 +1,4 @@
-FROM php:8.3-cli
+FROM php:8.3.36-cli
 
 # Static-only OCI labels — reliably populable without any build-arg plumbing.
 # Deliberately omitting org.opencontainers.image.revision/created: those need
