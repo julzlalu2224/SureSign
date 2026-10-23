@@ -21,5 +21,7 @@ export const CLIPS = {
   workspace: { desktop: clip('suresign-project-workspace', 1920, 1080), mobile: clip('suresign-loop-workspace-nav-square', 1080, 1080) },
   appointments: { desktop: clip('suresign-appointments', 1920, 1080), mobile: clip('suresign-appointments-square', 1080, 1080) },
   riskLoop: { desktop: clip('suresign-loop-risk-register-1440', 1440, 900), mobile: clip('suresign-loop-risk-register-square', 1080, 1080) },
+  // 16:9 for desktop; a separately recomposed 9:16 (not a shrunken landscape) for phones.
+  fridayPack: { desktop: clip('suresign-friday-pack-marketing', 1920, 1080), mobile: clip('suresign-friday-pack-marketing-vertical', 1080, 1920) },
   documentsLoop: { desktop: clip('suresign-loop-documents-1440', 1440, 900), mobile: clip('suresign-loop-documents-square', 1080, 1080) },
 } satisfies Record<string, { desktop: ShowcaseClip; mobile: ShowcaseClip }>;
